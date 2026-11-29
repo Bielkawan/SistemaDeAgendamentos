@@ -70,6 +70,13 @@ adminRouter.post("/appointments/:id/status", async (req, res) => {
   res.json(toDto(a));
 });
 
+adminRouter.delete("/appointments/:id", async (req, res) => {
+  const id = idParam(req.params);
+  await prisma.appointment.delete({ where: { id } });
+  await audit(req, "delete", "Appointment", id);
+  res.status(204).end();
+});
+
 // Clients
 adminRouter.get("/clients", async (req, res) => {
   const q = parse(z.object({ q: z.string().trim().max(80).optional(), filter: z.enum(["reactivate"]).optional() }), req.query);
