@@ -35,6 +35,7 @@ export const appointmentsApi = {
   create: (body: Record<string, unknown>) => api<Appointment>("/admin/appointments", { method: "POST", body }),
   update: ({ id, ...body }: { id: string } & Record<string, unknown>) => api<Appointment>(`/admin/appointments/${id}`, { method: "PATCH", body }),
   setStatus: ({ id, status, reason }: { id: string; status: AppointmentStatus; reason?: string }) => api<Appointment>(`/admin/appointments/${id}/status`, { method: "POST", body: { status, reason } }),
+  remove: (id: string) => api<void>(`/admin/appointments/${id}`, { method: "DELETE" }),
 };
 
 export const crud = <T,>(base: string) => ({

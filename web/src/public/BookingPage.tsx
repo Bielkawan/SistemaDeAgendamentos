@@ -47,7 +47,7 @@ export function BookingPage() {
       // Send WhatsApp to studio
       if (s.phone) {
         const studioText = `Novo agendamento online! Cliente: ${name.trim()} | Serviço: ${service?.name} | Data: ${formatFullDate(slot.startsAt)} às ${formatTime(slot.startsAt)} | Profissional: ${s.professionals.find(p => p.id === slot.professionalId)?.name || "Qualquer"}`;
-        setTimeout(() => window.open(whatsappLink(s.phone.replace(/\D/g, ""), studioText), "_blank", "noopener,noreferrer"), 500);
+        setTimeout(() => window.open(whatsappLink(s.phone?.replace(/\D/g, "") ?? "", studioText), "_blank", "noopener,noreferrer"), 500);
       }
       setStep(3);
     } catch (err) {
